@@ -16,20 +16,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-         
+
+      - name: Show repo files
+        run: find . -not -path './.git/*' | head -n 50
 
       - name: Build plugin
-        working-directory: plugin
-        run: mvn -B package
+        run: |
+          POM=$(find . -name pom.xml | head -n 1)
+          echo "Using $POM"
+          mvn -B -f "$POM" package
 
       - name: Upload plugin jar
         uses: actions/upload-artifact@v4
         with:
           name: EclipseFang-plugin
-          path: plugin/target/eclipsefang-1.0.0.jar
-
-      - name: Upload resource pack
-        uses: actions/upload-artifact@v4
-        with:
-          name: EclipseFang-ResourcePack
-          path: resourcepack/
+          path: '**/eclipsefang-1.0.0.jar'
+          
