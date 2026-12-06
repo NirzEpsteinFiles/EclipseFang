@@ -1,0 +1,14 @@
+name: EclipseFang
+main: com.altar.eclipsefang.EclipseFangPlugin
+version: 1.0.0
+api-version: '1.21'
+description: Eclipse Fang custom weapon with three abilities.
+commands:
+  eclipsefang:
+    description: Give the Eclipse Fang weapon.
+    usage: /eclipsefang give [player]
+    aliases: [fang]
+permissions:
+  eclipsefang.give:
+    description: Allows giving the Eclipse Fang.
+    default: op
